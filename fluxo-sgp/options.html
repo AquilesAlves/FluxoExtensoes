@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluxo SGP — Ajustes</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header>
+    <h1><span class="marca">Fluxo</span> SGP</h1>
+    <span id="status" role="status"></span>
+    <button type="button" id="atualizar" title="Recarrega a extensão e as abas do SGP, sem precisar do ↻ em chrome://extensions">Atualizar</button>
+  </header>
+
+  <main>
+    <section>
+      <div class="secao-topo">
+        <h2>Atalhos de ocorrência</h2>
+        <button type="button" id="novo-atalho">+ Novo atalho</button>
+      </div>
+      <p class="ajuda">
+        Cada atalho vira um botão na tela “Cadastrar Ocorrência”. Campos que você pode usar na mensagem:
+        <code>{numero}</code> telefones do cliente · <code>{mes}</code> mês atual ·
+        <code>{rand:min:max}</code> número sorteado (ex.: <code>{rand:-31.99:-27.00}</code>).
+        Tipo, origem e motivo são palavras que aparecem na opção do SGP (ex.: "reparo offline").
+      </p>
+      <div id="atalhos"></div>
+    </section>
+
+    <section>
+      <h2>Links de pagamento</h2>
+      <p class="ajuda">Texto copiado pelos botões “Copiar link Pix” e “Copiar link do boleto”. Use <code>{link}</code> onde o link deve entrar.</p>
+      <textarea id="mensagem-link" rows="6"></textarea>
+    </section>
+
+    <section>
+      <h2>Backup</h2>
+      <div class="linha">
+        <button type="button" id="exportar">Exportar</button>
+        <button type="button" id="importar">Importar</button>
+        <button type="button" id="restaurar" class="perigo">Restaurar padrão</button>
+        <input type="file" id="arquivo" accept="application/json,.json" hidden>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button type="button" id="salvar" class="principal">Salvar</button>
+  </footer>
+
+  <template id="modelo-atalho">
+    <article class="atalho">
+      <div class="linha">
+        <input type="checkbox" data-campo="ativa" title="Ativa">
+        <input type="text" data-campo="nome" placeholder="Nome do botão" class="nome">
+        <input type="color" data-campo="cor" title="Cor">
+        <button type="button" data-acao="subir" title="Subir">↑</button>
+        <button type="button" data-acao="descer" title="Descer">↓</button>
+        <button type="button" data-acao="excluir" class="perigo" title="Excluir">Excluir</button>
+      </div>
+      <label>Mensagem<textarea data-campo="mensagem" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" data-campo="preencherFicha"> Preencher a ficha (contrato, tipo e origem) — desmarcado preenche só o conteúdo</label>
+      <div class="ficha">
+        <label>Tipo<input type="text" data-campo="tipo" placeholder="reparo offline"></label>
+        <label>Origem<input type="text" data-campo="origem" placeholder="whatsapp"></label>
+        <label>Motivo da OS<input type="text" data-campo="motivoOS" placeholder="opcional — escolhido na tela da OS"></label>
+        <label class="check"><input type="checkbox" data-campo="desmarcarOS"> Desmarcar "Abrir OS"</label>
+      </div>
+    </article>
+  </template>
+
+  <script src="core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

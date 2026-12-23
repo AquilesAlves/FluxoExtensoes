@@ -1,0 +1,398 @@
+/* Fluxo SGP — cartões escuros, laranja de destaque, botões em pílula. */
+#fluxo-sgp-barra,
+#fluxo-sgp-rede,
+#fluxo-sgp-pon-resultado,
+#fluxo-sgp-aviso,
+a.fluxo-link,
+#fluxo-sgp-pon {
+  --fx-laranja: #f97316;
+  --fx-laranja-escuro: #ea580c;
+  --fx-laranja-texto: #fdba74;
+  --fx-laranja-claro: #431407;
+  --fx-texto: #f5f5f4;
+  --fx-suave: #a8a29e;
+  --fx-borda: #44403c;
+  --fx-fundo: #1c1917;
+  --fx-fundo-2: #292524;
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ── Atalhos de ocorrência ── */
+#fluxo-sgp-barra {
+  box-sizing: border-box;
+  margin: 10px 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--fx-borda);
+  border-top: 3px solid var(--fx-laranja);
+  border-radius: 12px;
+  background: var(--fx-fundo);
+  color: var(--fx-texto);
+  font-size: 12.5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+#fluxo-sgp-barra.flutuante {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  max-width: 600px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+#fluxo-sgp-barra .fluxo-cabeca { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.fluxo-marca {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f97316;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+#fluxo-sgp-barra .fluxo-titulo { color: var(--fx-suave); font-weight: 600; }
+#fluxo-sgp-barra .fluxo-editar {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fx-laranja-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#fluxo-sgp-barra .fluxo-editar:hover { background: var(--fx-laranja-claro); }
+#fluxo-sgp-barra .fluxo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#fluxo-sgp-barra .fluxo-vazio { color: var(--fx-suave); font-style: italic; }
+#fluxo-sgp-barra .fluxo-atalho {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 10px;
+  border: 1px solid var(--fx-borda);
+  border-radius: 999px;
+  background: var(--fx-fundo-2);
+  color: var(--fx-texto);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+#fluxo-sgp-barra .fluxo-atalho:hover { border-color: var(--cor, var(--fx-laranja)); background: var(--fx-fundo); }
+#fluxo-sgp-barra .fluxo-atalho:disabled { opacity: 0.5; cursor: progress; }
+#fluxo-sgp-barra .fluxo-ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--cor, var(--fx-laranja)); }
+#fluxo-sgp-barra .fluxo-atalho.ok { border-color: #22c55e; background: #052e16; }
+#fluxo-sgp-barra .fluxo-atalho.erro { border-color: #ef4444; background: #450a0a; }
+
+/* ── Aviso (rodapé da tela) ── */
+#fluxo-sgp-aviso {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 2147483647;
+  max-width: min(560px, 90vw);
+  padding: 11px 18px;
+  border-left: 4px solid var(--fx-laranja);
+  border-radius: 10px;
+  border: 1px solid var(--fx-borda);
+  background: var(--fx-fundo-2);
+  color: var(--fx-texto);
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+#fluxo-sgp-aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+#fluxo-sgp-aviso.erro { border-left-color: #ef4444; }
+
+/* ── Copiar link Pix / boleto ── */
+a.fluxo-link {
+  float: right;
+  margin-right: 8px;
+  padding: 3px 11px;
+  border: 1px solid var(--fx-laranja);
+  border-radius: 999px;
+  background: var(--fx-fundo);
+  color: var(--fx-laranja-texto) !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+a.fluxo-link:hover { background: var(--fx-laranja-claro); }
+
+/* ── Offline na PON ── */
+#fluxo-sgp-pon {
+  float: right;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border: 1px solid var(--fx-laranja);
+  border-radius: 999px;
+  background: var(--fx-fundo);
+  color: var(--fx-laranja-texto) !important;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  cursor: pointer;
+}
+#fluxo-sgp-pon:hover { background: var(--fx-laranja-claro); }
+#fluxo-sgp-pon-resultado {
+  overflow: hidden;
+  min-width: 280px;
+  margin: 4px 14px;
+  border: 1px solid var(--fx-borda);
+  border-radius: 12px;
+  background: var(--fx-fundo);
+  color: var(--fx-texto);
+  font-size: 12px;
+}
+#fluxo-sgp-pon-resultado .fluxo-pon-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--fx-borda);
+}
+#fluxo-sgp-pon-resultado .fluxo-pon-topo strong { font-size: 12.5px; }
+#fluxo-sgp-pon-resultado .fluxo-fechar { margin-left: auto; color: var(--fx-suave); text-decoration: none; }
+#fluxo-sgp-pon-resultado .fluxo-fechar:hover { color: var(--fx-texto); }
+#fluxo-sgp-pon-resultado .fluxo-pon-corpo { max-height: 520px; overflow: auto; padding: 10px 12px; color: var(--fx-suave); }
+#fluxo-sgp-pon-resultado .fluxo-pon-corpo table { width: 100%; color: var(--fx-texto); }
+#fluxo-sgp-pon-resultado .fluxo-pon-resumo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+#fluxo-sgp-pon-resultado .fluxo-pon-resumo b { color: var(--fx-laranja-texto); font-size: 15px; }
+#fluxo-sgp-pon-resultado .fluxo-pon-resumo a { color: var(--fx-laranja-texto); font-weight: 600; text-decoration: none; }
+#fluxo-sgp-pon-resultado .fluxo-erro { margin-bottom: 6px; color: #f87171; }
+#fluxo-sgp-pon-resultado .fluxo-alerta {
+  margin-left: auto;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fx-laranja);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#fluxo-sgp-pon-resultado .fluxo-alerta:hover { background: var(--fx-laranja-escuro); }
+
+/* ── Liberar cliente devendo ── */
+.fluxo-liberar {
+  margin-left: 6px;
+  padding: 1px 9px;
+  border: 1px solid #f97316;
+  border-radius: 999px;
+  background: #1c1917;
+  color: #fdba74;
+  font: 600 10.5px/1.5 "Inter", "Segoe UI", system-ui, sans-serif;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fluxo-liberar:hover:not(:disabled) { background: #431407; }
+.fluxo-liberar.confirmar { border-color: #f97316; background: #f97316; color: #1c1917; }
+.fluxo-liberar:disabled { cursor: progress; opacity: 0.8; }
+.fluxo-liberar.ok { border-color: #22c55e; background: #052e16; color: #86efac; cursor: default; }
+.fluxo-liberar.erro { border-color: #ef4444; background: #450a0a; color: #fca5a5; }
+
+/* ── Contratos do cliente (POP, endereço, Slot / PON / offline) ── */
+#fluxo-sgp-rede {
+  box-sizing: border-box;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--fx-borda);
+  border-left: 3px solid var(--fx-laranja);
+  border-radius: 12px;
+  background: var(--fx-fundo);
+  color: var(--fx-texto);
+  font-size: 12.5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+#fluxo-sgp-rede .fluxo-cabeca { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+#fluxo-sgp-rede .fluxo-titulo { color: var(--fx-suave); font-weight: 600; }
+#fluxo-sgp-rede .fluxo-rede-lista { display: grid; gap: 6px; color: var(--fx-suave); }
+#fluxo-sgp-rede .fluxo-rede-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#fluxo-sgp-rede .fluxo-contrato { color: var(--fx-texto); font-weight: 600; text-decoration: none; }
+#fluxo-sgp-rede .fluxo-contrato:hover { color: var(--fx-laranja-texto); }
+#fluxo-sgp-rede .fluxo-slotpon {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--fx-fundo-2);
+  color: var(--fx-laranja-texto);
+  font-weight: 700;
+}
+#fluxo-sgp-rede .fluxo-offline {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+#fluxo-sgp-rede .fluxo-offline.baixo { background: #052e16; color: #86efac; }
+#fluxo-sgp-rede .fluxo-offline.medio { background: #422006; color: #fcd34d; }
+#fluxo-sgp-rede .fluxo-offline.alto { background: #450a0a; color: #fca5a5; }
+#fluxo-sgp-rede .fluxo-offline[href]:hover { filter: brightness(1.2); }
+#fluxo-sgp-rede .fluxo-carregando { color: var(--fx-suave); font-style: italic; }
+#fluxo-sgp-rede .fluxo-suave { color: var(--fx-suave); }
+/* Contratos em grade (cerca de 3 por linha na largura do SGP); com muitos, a rolagem fica
+   dentro do cartão. align-items: start deixa cada um com a própria altura ao abrir. */
+#fluxo-sgp-rede .fluxo-rede-lista {
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  align-items: start;
+  gap: 6px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+#fluxo-sgp-rede .fluxo-contrato-bloco {
+  display: grid;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid var(--fx-borda);
+  border-radius: 8px;
+  background: var(--fx-fundo-2);
+}
+#fluxo-sgp-rede .fluxo-contrato-bloco.atual { border-color: var(--fx-laranja); }
+#fluxo-sgp-rede .fluxo-ct-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#fluxo-sgp-rede .fluxo-ct-seta { width: 12px; color: var(--fx-suave); text-align: center; }
+#fluxo-sgp-rede .atual .fluxo-ct-seta { color: var(--fx-laranja); }
+/* Slot/PON e offline vão para a direita da linha (e descem juntos se não couber). */
+#fluxo-sgp-rede .fluxo-ct-topo > .fluxo-rede-linha { gap: 6px; margin-left: auto; }
+#fluxo-sgp-rede .fluxo-ct-local { font-size: 12px; }
+#fluxo-sgp-rede .fluxo-ct-ocultos {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  align-items: start;
+  gap: 6px;
+}
+/* hidden vale mesmo nos elementos com display próprio (detalhes, cancelados). */
+#fluxo-sgp-rede [hidden] { display: none !important; }
+#fluxo-sgp-rede .fluxo-ct-mais {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 3px 10px;
+  border: 1px dashed var(--fx-borda);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fx-suave);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+#fluxo-sgp-rede .fluxo-ct-mais:hover { border-color: var(--fx-suave); color: var(--fx-texto); }
+#fluxo-sgp-rede .fluxo-meta {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--fx-fundo);
+  color: var(--fx-suave);
+  font-size: 11.5px;
+}
+#fluxo-sgp-rede .fluxo-status {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+#fluxo-sgp-rede .fluxo-status.ok { background: #052e16; color: #86efac; }
+#fluxo-sgp-rede .fluxo-status.alerta { background: #422006; color: #fcd34d; }
+#fluxo-sgp-rede .fluxo-status.erro { background: #450a0a; color: #fca5a5; }
+#fluxo-sgp-rede .fluxo-status.neutro { background: var(--fx-fundo); color: var(--fx-suave); }
+#fluxo-sgp-rede .fluxo-ct-local { display: grid; gap: 1px; line-height: 1.35; }
+#fluxo-sgp-rede .fluxo-pop { color: var(--fx-texto); font-weight: 700; }
+#fluxo-sgp-rede .fluxo-endereco { color: var(--fx-suave); }
+#fluxo-sgp-rede .fluxo-slotpon { background: var(--fx-fundo); }
+
+/* ── Alerta de anotação (no lugar da janela que trava a tela) ── */
+#fluxo-sgp-alerta {
+  --fx-texto: #f5f5f4;
+  --fx-suave: #a8a29e;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 32px));
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 12px;
+  background: rgba(28, 25, 23, 0.88);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  color: var(--fx-texto);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 12.5px;
+  opacity: 0.82;
+  transition: opacity 0.15s;
+}
+#fluxo-sgp-alerta:hover { opacity: 1; }
+#fluxo-sgp-alerta .fluxo-alerta-topo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px 7px 12px;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+  cursor: move;
+  user-select: none;
+}
+#fluxo-sgp-alerta .fluxo-alerta-titulo { flex: 1; color: #fcd34d; font-weight: 700; }
+#fluxo-sgp-alerta .fluxo-alerta-topo button {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fx-suave);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+#fluxo-sgp-alerta .fluxo-alerta-topo button:hover { background: rgba(255, 255, 255, 0.1); color: var(--fx-texto); }
+#fluxo-sgp-alerta .fluxo-alerta-corpo { display: grid; gap: 8px; max-height: 40vh; overflow-y: auto; padding: 10px 12px; }
+#fluxo-sgp-alerta .fluxo-alerta-texto { white-space: pre-wrap; line-height: 1.4; }
+#fluxo-sgp-alerta .fluxo-alerta-meta { margin-top: 2px; color: var(--fx-suave); font-size: 11px; }
+#fluxo-sgp-alerta .fluxo-alerta-item + .fluxo-alerta-item { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+/* Minimizado: só a etiqueta do topo. */
+#fluxo-sgp-alerta.minimizado { width: auto; }
+#fluxo-sgp-alerta.minimizado .fluxo-alerta-corpo { display: none; }
+#fluxo-sgp-alerta.minimizado .fluxo-alerta-topo { border-bottom: 0; }
+
+/* ── Outra PON (escolher OLT, slot e PON no cartão de contratos) ── */
+#fluxo-sgp-rede .fluxo-cabeca .fluxo-outra-botao { margin-left: auto; }
+#fluxo-sgp-rede .fluxo-outra-pon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px dashed var(--fx-borda);
+  border-radius: 8px;
+}
+#fluxo-sgp-rede .fluxo-outra-pon label { display: grid; gap: 2px; color: var(--fx-suave); font-size: 11px; }
+#fluxo-sgp-rede .fluxo-outra-pon select {
+  min-width: 70px;
+  padding: 3px 6px;
+  border: 1px solid var(--fx-borda);
+  border-radius: 6px;
+  background: var(--fx-fundo-2);
+  color: var(--fx-texto);
+  font: inherit;
+  font-size: 12px;
+}
+#fluxo-sgp-rede .fluxo-outra-contar {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fx-laranja);
+  color: #1c1917;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#fluxo-sgp-rede .fluxo-outra-contar:disabled { cursor: progress; opacity: 0.7; }
+#fluxo-sgp-rede .fluxo-outra-resultado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

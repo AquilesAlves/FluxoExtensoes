@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Fluxo Papervines",
+  "version": "1.2.0",
+  "description": "Atender fila, transferir fila, encerrar inativos, rompimento e atalhos do contato (buscar no SGP, abrir contrato) no Papervines.",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.papervines.digital/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "css": [
+        "painel.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://zenix.sgp.tsmx.com.br/admin/*"
+      ],
+      "js": [
+        "sgp-busca.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Fluxo SGP",
+  "version": "1.1.0",
+  "description": "Atalhos de ocorrência, contratos do cliente (POP, endereço, Slot/PON), liberar cliente devendo, offline na PON e links de pagamento no SGP.",
+  "permissions": ["storage", "clipboardWrite"],
+  "action": { "default_title": "Fluxo SGP — ajustes" },
+  "options_page": "options.html",
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["*://zenix.sgp.tsmx.com.br/*", "*://cknet.sgp.net.br/*"],
+      "js": ["ponte.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://zenix.sgp.tsmx.com.br/*", "*://cknet.sgp.net.br/*"],
+      "js": ["core.js", "content.js"],
+      "css": ["sgp.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
